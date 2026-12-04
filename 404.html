@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pagina niet gevonden - ShareValue</title>
   <script>
-    // Handle legacy hash-based URLs (e.g., /#/about -> /about)
+    // Handle legacy hash-based URLs (e.g., /#/about -> /about/)
     // This helps users with old bookmarks or cached links transition to the new routing
     if (location.hash && location.hash.startsWith('#/')) {
       const path = location.hash.slice(1); // Remove '#' to get the path
-      window.location.replace(location.origin + path);
+      const url = new URL(location.origin + path);
+      if (!url.pathname.endsWith('/') && !/\.[^/]+$/.test(url.pathname)) {
+        url.pathname += '/';
+      }
+      window.location.replace(url.href);
     }
   </script>
 </head>

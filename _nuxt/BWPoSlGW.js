@@ -1,0 +1,1 @@
+import{c as e,i as t}from"./COMZqo5U.js";import{r as n}from"./BAHtaWaF.js";function r(r,i={}){let{waitForData:a=!1,showErrorPage:o=!0,redirectTo:s=void 0,retryCount:c=0}=i;if(c>0)return!1;if(!r||!r.length){if(o){if(s)return e(n(s)),!1;throw t({statusCode:404,statusMessage:`deze pagina kan niet worden gevonden.`,fatal:!0})}return!1}return!0}export{r as t};
